@@ -12,7 +12,7 @@ return {
     opts = {
         -- add any opts here
         -- for example
-        provider = "deepseek",
+        provider = "openrouter",
         providers = {
             claude = {
                 endpoint = "https://api.anthropic.com",
@@ -47,7 +47,8 @@ return {
             openrouter = {
                 __inherited_from = "openai",
                 endpoint = "https://openrouter.ai/api/v1",
-                model = "qwen/qwen3-coder:free",
+                model = "z-ai/glm-5.2:free",
+                -- model = "qwen/qwen3-coder:free",
                 -- model = "deepseek/deepseek-chat-v3-0324:free",
                 -- model = "deepseek/deepseek-r1-0528:free",
                 api_key_name = "OPEN_ROUTER_API_KEY",
