@@ -75,6 +75,11 @@ return {
     { "<leader>sh", function() Snacks.picker.help() end, desc = "[S]earch [H]elp" },
     { "<leader>sd", function() Snacks.picker.diagnostics() end, desc = "[S]earch [D]iagnostics" },
     { "<leader>s/", function() Snacks.picker.grep_buffers() end, desc = "[S]earch [/] in Open Files" },
+
+    -- Git Pickers
+    { "<leader>gs", function() Snacks.picker.git_status() end, desc = "[G]it [S]tatus (Modified & Untracked)" },
+    { "<leader>gd", function() Snacks.picker.git_diff() end, desc = "[G]it [D]iff" },
+
     {
       "<leader>/",
       function()
