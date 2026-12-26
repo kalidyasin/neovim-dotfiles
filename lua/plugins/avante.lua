@@ -5,7 +5,42 @@ return {
     build = vim.fn.has("win32") ~= 0
         and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
         or "make",
-    event = "VeryLazy",
+    -- Load only when a command or shortcut below is used.
+    cmd = {
+        "Avante",
+        "AvanteACPModels",
+        "AvanteACPModes",
+        "AvanteAsk",
+        "AvanteChat",
+        "AvanteChatNew",
+        "AvanteClear",
+        "AvanteFocus",
+        "AvanteHistory",
+        "AvanteRefresh",
+        "AvanteShowRepoMap",
+        "AvanteStop",
+        "AvanteToggle",
+    },
+    -- Each key needs its <Plug> target: avante skips default keys that lazy.nvim already handles.
+    keys = {
+        { "<leader>aa", "<Plug>(AvanteAsk)", desc = "avante: ask", mode = { "n", "v" } },
+        { "<leader>an", "<Plug>(AvanteAskNew)", desc = "avante: create new ask", mode = { "n", "v" } },
+        { "<leader>az", "<Plug>(AvanteZenMode)", desc = "avante: toggle Zen Mode", mode = { "n", "v" } },
+        { "<leader>ae", "<Plug>(AvanteEdit)", desc = "avante: edit", mode = "v" },
+        { "<leader>aS", "<Plug>(AvanteStop)", desc = "avante: stop" },
+        { "<leader>ar", "<Plug>(AvanteRefresh)", desc = "avante: refresh" },
+        { "<leader>af", "<Plug>(AvanteFocus)", desc = "avante: focus" },
+        { "<leader>at", "<Plug>(AvanteToggle)", desc = "avante: toggle" },
+        { "<leader>ad", "<Plug>(AvanteToggleDebug)", desc = "avante: toggle debug" },
+        { "<leader>aC", "<Plug>(AvanteToggleSelection)", desc = "avante: toggle selection" },
+        { "<leader>as", "<Plug>(AvanteToggleSuggestion)", desc = "avante: toggle suggestion" },
+        { "<leader>aR", "<Plug>(AvanteShowRepoMap)", desc = "avante: display repo map" },
+        { "<leader>a?", "<Plug>(AvanteSelectModel)", desc = "avante: select model" },
+        { "<leader>ah", "<Plug>(AvanteSelectHistory)", desc = "avante: select history" },
+        { "<leader>aM", "<Plug>(AvanteSelectACPModel)", desc = "avante: select ACP model" },
+        { "<leader>am", "<Plug>(AvanteSelectACPMode)", desc = "avante: select ACP mode" },
+        { "<leader>aB", "<Plug>(AvanteAddAllBuffers)", desc = "avante: add all open buffers" },
+    },
     version = false, -- Never set this value to "*"! Never!
     ---@module 'avante'
     ---@type avante.Config
@@ -56,7 +91,8 @@ return {
             openrouter = {
                 __inherited_from = "openai",
                 endpoint = "https://openrouter.ai/api/v1",
-                model = "nvidia/nemotron-3-ultra-550b-a55b:free",
+                model = "nvidia/nemotron-3.5-super-vl:free",
+                -- model = "nvidia/nemotron-3-ultra-550b-a55b:free",
                 -- model = "z-ai/glm-5.2:free",
                 -- model = "qwen/qwen3-coder:free",
                 -- model = "deepseek/deepseek-chat-v3-0324:free",
